@@ -24,6 +24,24 @@
 4. ↑/↓ passam para a questão anterior/próxima; Esc ou ✕ fecham. Com o painel aberto, câmera e teclas não chegam ao jogo.
 5. Só no app de desktop: "Ocultar"/"Mostrar no jogo", "Aprovar" (pede o nome de quem revisou na primeira vez; o nome fica só na memória até fechar o jogo; só aprova questão sem problemas), "Voltar para rascunho" e "Editar" (o mesmo editor do painel Notícias). Cada gravação faz backup antes, como no painel Notícias. Na versão web o painel é só leitura.
 
+## Lotes de notícias (equipe de conteúdo + Claude, desde 2026-12-07)
+Como um lote novo chega ao banco. O app de desktop continua servindo para editar notícia a notícia; este fluxo é para lotes de 10 a 25.
+
+1. **Redigir.** O `agente-noticias` escreve o lote em `docs/noticias/lotes/AAAA-MM-DD-lote-N.json`, só com rascunhos e fontes reais. Critério de tempo (2026-12-07): nenhuma manchete pode ser verdadeira só no passado, porque o jogador decide pela manchete, sem ler o contexto.
+2. **Conferir as fontes.** Outro agente, que não escreveu o lote, abre cada link e aponta onde o texto diverge da fonte: veredito, fato, atribuição, atualidade e link quebrado. As correções entram no lote antes da revisão.
+3. **Revisar.** O responsável aprova, edita ou descarta cada notícia na página de revisão: <https://claude.ai/artifact/FKU9ZE4ZN19n4McX4pxVJh>. É uma página privada; o código fica em `docs/noticias/pagina-revisao.html`. Cada decisão é salva na hora. A caixa "Observação do Claude" mostra as dúvidas do agente e da conferência.
+4. **Importar.** O Claude baixa as decisões da página e roda o comando abaixo numa branch `NNN-lote-N-noticias`. Aprovada entra como `aprovada`, com quem revisou; descartada não entra; pendente entra como rascunho, fora das partidas.
+   ```bash
+   npm run lote:importar -- docs/noticias/lotes/<lote>.json <decisoes.json ou pasta> --revisor "Produção CNTM - Nome"
+   ```
+   Para aprovar notícias que já estão no banco ou aplicar correções de texto (cada trecho precisa aparecer exatamente uma vez, senão nada é gravado):
+   ```bash
+   npm run lote:aplicar -- <plano.json>   # { "revisor", "aprovar": [ids], "correcoes": [{ "id", "campo", "de", "para" }] }
+   ```
+   Os dois comandos validam o banco inteiro com as regras do jogo e não mexem nas linhas que não foram pedidas. Depois, atualize as contagens em `src/core/conteudo.test.ts` e rode `npm test`.
+5. **PR para a `develop`.** O responsável aprova. Depois de um release (`develop` → `main`), a versão web passa a ter o banco novo.
+6. **App de desktop.** O app só copia o banco embutido para `Documentos/Match do Saber/noticias.csv` na primeira abertura. Num computador que já tem esse arquivo, as notícias novas não chegam sozinhas. Há dois caminhos: copiar o `conteudo/noticias.csv` novo por cima, guardando antes o arquivo antigo em `backups/`, ou usar "Importar CSV" no painel Notícias. Depois, Ctrl+R no jogo.
+
 ## No dia do evento (operador)
 1. Abrir o app de desktop pelo atalho (funciona sem internet). Na versão web: com internet, abrir o jogo no Chrome do notebook (ou pelo ícone instalado) e aguardar a tela de espera, o que baixa a versão mais recente para uso offline; para instalar, ícone de instalar na barra de endereço › Instalar.
 2. Conferir que o jogo mostra "Aperte ▶ Iniciar…" (câmera ativa); na web, permitir a câmera quando o navegador pedir.

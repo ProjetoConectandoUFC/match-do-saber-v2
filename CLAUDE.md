@@ -21,7 +21,11 @@ npx playwright test tests/e2e/partida.spec.ts  # um E2E (exige fixture + build j
 npm run desktop        # build com o banco padrão + abre o app Electron (num terminal sem ELECTRON_RUN_AS_NODE; apaga o fixture de public/content, rode `npm run fixture` antes do E2E web)
 npm run e2e:desktop    # fixture + build + Playwright no app Electron real (tests/desktop)
 npm run package:win    # executável Windows em out/ (com o banco padrão; rode `npm run fixture` depois)
+npm run lote:importar -- <lote.json> <decisoes> --revisor "Nome"  # lote revisado → conteudo/noticias.csv
+npm run lote:aplicar -- <plano.json>                               # aprovar ids / corrigir trechos exatos no banco
 ```
+
+Lotes de notícias (redigir → conferir fontes → revisar na página → importar → PR): `docs/operacao.md`, "Lotes de notícias". Critério de conteúdo: nenhuma manchete verdadeira só no passado.
 
 `public/content/`, `public/mediapipe/` e `public/icons/*.png` são gerados e estão no `.gitignore`. O `prepare-assets` copia o banco padrão `conteudo/noticias.csv` para `public/content/` se ainda não houver um (o fixture tem prioridade em desenvolvimento).
 
