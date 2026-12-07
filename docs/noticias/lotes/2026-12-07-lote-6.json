@@ -1,0 +1,523 @@
+{
+  "criterioDificuldade": {
+    "facil": "O palpite de bom senso acerta. Falsa com absurdo evidente (promessa impossível, foto ou alerta exagerado) ou verdadeira muito conhecida, ensinada na escola ou famosa.",
+    "medio": "Soa estranho, mas é plausível. O jogador precisa de uma pista do card (quem diz, quando, como é a foto) ou de uma informação que nem todo mundo tem.",
+    "dificil": "O palpite intuitivo tende a errar: falsa repetida como fato por muita gente, ou verdadeira que parece invenção. Só checando fonte, data ou contexto dá para acertar.",
+    "observacao": "Lote 6 (2026-12-07). 25 notícias: 13 verdadeiras e 12 falsas. Técnicas: fonte 7, contexto 7, data 6, imagem 5. Dificuldade: 8 fáceis, 9 médias, 8 difíceis. Temas: politica 4, saude 4, ciencia 4, historia 4, tecnologia 3, curiosidades 3, meio-ambiente 3. Critério do revisor de 2026-12-07 aplicado: cada manchete é verdadeira ou falsa sem ambiguidade lida hoje, fora de contexto (nada de regra que valia só no passado nem situação já revertida). Política pelo mote e pelas regras eleitorais, sem nomes no card: mds-0084, mds-0085 e mds-0086 neutras; mds-0087 é um boato de 2018 dirigido a eleitores de um campo (direita), sobre uma regra que vale para todos. As verdadeiras foram escolhidas para soar absurdas, para o jogador não aprender que absurdo = falso. saibaMais mirado em até 250 caracteres (AC-7.13). Páginas do TSE e do TRE-SP responderam 403 nesta execução e não foram usadas como fonte."
+  },
+  "noticias": [
+    {
+      "id": "mds-0084",
+      "titulo": "Senador pode assumir o cargo sem ter recebido um único voto",
+      "descricao": "Na eleição para o Senado, pessoas que ninguém escolheu na urna poderiam virar senadoras e votar leis por anos.",
+      "saibaMais": "O Senado tem 81 cadeiras, três por estado e três pelo Distrito Federal. O mandato de senador dura oito anos, o dobro do mandato de deputado.",
+      "veredito": "verdadeira",
+      "explicacao": "Verdadeira. Cada candidato ao Senado registra dois suplentes na chapa. Na urna não há número para eles: o voto no titular elege os três juntos, explicam o Correio e o Diário do Pará. Se o titular vira ministro, renuncia ou morre, o suplente assume. Veja o contexto: o voto foi no nome de cima, mas vale para a chapa inteira.",
+      "tecnica": "contexto",
+      "tema": "politica",
+      "dificuldade": "dificil",
+      "fonteUrl": "https://www.correio24horas.com.br/politica/suplente-de-senador-ganha-r-463-mil-entenda-como-e-escolhido-e-quando-assume-0726",
+      "fontesExtras": [
+        "https://diariodopara.com.br/eleicoes-2026/salario-de-quase-r-50-mil-sem-receber-um-voto-entenda-o-que-faz-um-suplente-de-senador/",
+        "https://www.congressoemfoco.com.br/noticia/102519/a-bancada-dos-sem-votos"
+      ],
+      "imagemBoatoUrl": "",
+      "status": "rascunho",
+      "revisadoPor": ""
+    },
+    {
+      "id": "mds-0085",
+      "titulo": "Brasil elegeu prefeita antes de o voto feminino valer no país todo",
+      "descricao": "Uma mulher teria sido eleita prefeita de uma cidade do Nordeste anos antes de o voto feminino valer em todo o Brasil.",
+      "saibaMais": "O voto feminino passou a valer em todo o país com o Código Eleitoral de 1932. Antes disso, alguns estados tinham regras próprias sobre quem podia votar.",
+      "veredito": "verdadeira",
+      "explicacao": "Verdadeira. Em 1928, Alzira Soriano foi eleita prefeita de Lajes (RN) com cerca de 60% dos votos, informam O Povo e A Tarde. Foi a primeira prefeita do Brasil e da América Latina. Isso foi possível porque uma lei do RN de 1927 já permitia o voto feminino; no país todo, só em 1932. Confira as datas: a lei estadual veio antes da nacional.",
+      "tecnica": "data",
+      "tema": "politica",
+      "dificuldade": "medio",
+      "fonteUrl": "https://www.opovo.com.br/noticias/politica/2026/08/02/historia-do-voto-mulheres-do-rn-tiveram-feitos-ineditos.html",
+      "fontesExtras": [
+        "https://atarde.com.br/politica/eleicoes-2024/saiba-quem-foi-a-primeira-mulher-a-se-eleger-prefeita-no-brasil-1280868",
+        "https://www.correiobraziliense.com.br/opiniao/2024/05/6857251-artigo-do-sertao-do-nordeste-ao-the-new-york-times.html"
+      ],
+      "imagemBoatoUrl": "",
+      "status": "rascunho",
+      "revisadoPor": ""
+    },
+    {
+      "id": "mds-0086",
+      "titulo": "Justiça Eleitoral libera voto pelo celular para quem não puder sair",
+      "descricao": "Anúncio nas redes diz que, em dia de chuva ou imprevisto, o eleitor pode votar pelo aplicativo, sem ir à seção eleitoral.",
+      "saibaMais": "O e-Título é o aplicativo oficial do título de eleitor. Com ele, dá para consultar o local de votação e justificar a ausência pelo celular.",
+      "veredito": "falsa",
+      "explicacao": "Falsa. Em outubro de 2026, o Aos Fatos mostrou que o anúncio imitava uma propaganda do TSE: o voto segue só presencial, na urna. A mesma mentira já tinha circulado em 2020, e a checagem da época também a desmentiu. O Diário do Pará lembra que o celular serve para identificação, mas é proibido na cabine. Veja a data: o golpe volta a cada eleição.",
+      "tecnica": "data",
+      "tema": "politica",
+      "dificuldade": "facil",
+      "fonteUrl": "https://www.aosfatos.org/noticias/tse-nao-liberou-voto-celular-eleicoes/",
+      "fontesExtras": [
+        "https://www.aosfatos.org/noticias/e-falso-que-tse-permitiu-voto-pelo-celular-nestas-eleicoes/",
+        "https://diariodopara.com.br/eleicoes-2026/eleicoes-2026-celular-podera-ser-usado-para-identificacao-mas-nao-na-urna/"
+      ],
+      "imagemBoatoUrl": "",
+      "status": "rascunho",
+      "revisadoPor": ""
+    },
+    {
+      "id": "mds-0087",
+      "titulo": "Votar usando camiseta de candidato anula o voto e dá prisão",
+      "descricao": "Mensagens avisam que quem for à seção com camiseta, boné ou adesivo de candidato terá o voto anulado e pode ser preso.",
+      "saibaMais": "Boca de urna é tentar convencer eleitores a votar em alguém no dia da eleição, perto dos locais de votação. É crime eleitoral.",
+      "veredito": "falsa",
+      "explicacao": "Falsa. A lei permite a manifestação individual e silenciosa: camiseta, boné, broche ou adesivo, explica o SBT News. Proibidos são a manifestação coletiva, a aglomeração e abordar eleitores. Em 2018, o Aos Fatos desmentiu mensagens que diziam que a camiseta anularia o voto. Veja o contexto: usar a camiseta é uma coisa; fazer campanha na fila é outra.",
+      "tecnica": "contexto",
+      "tema": "politica",
+      "dificuldade": "dificil",
+      "fonteUrl": "https://aosfatos.org/noticias/uso-de-camiseta-com-inscricao-de-candidato-nao-anula-voto/",
+      "fontesExtras": [
+        "https://sbtnews.sbt.com.br/noticia/eleicoes/eleitores-podem-usar-itens-politicos-durante-a-votacao"
+      ],
+      "imagemBoatoUrl": "",
+      "status": "rascunho",
+      "revisadoPor": ""
+    },
+    {
+      "id": "mds-0088",
+      "titulo": "SUS faz o maior programa público de transplantes de órgãos do mundo",
+      "descricao": "A grande maioria dos transplantes de coração, rim e fígado feitos no Brasil seria paga pelo sistema público, de graça para o paciente.",
+      "saibaMais": "No Brasil, a doação de órgãos depois da morte depende da autorização da família. Por isso, campanhas pedem que quem quer ser doador avise os parentes.",
+      "veredito": "verdadeira",
+      "explicacao": "Verdadeira. A BBC News Brasil, publicada por A Gazeta, chama o programa brasileiro de maior sistema público de transplantes do mundo; em números totais, só os EUA, com sistema privado, fazem mais. Segundo a Agência Brasil, o SUS paga cerca de 86% dos transplantes do país. Para checar, procure dados do Ministério da Saúde e reportagens sérias.",
+      "tecnica": "fonte",
+      "tema": "saude",
+      "dificuldade": "medio",
+      "fonteUrl": "https://www.agazeta.com.br/mundo/como-brasil-criou-e-mantem-maior-sistema-publico-de-transplantes-do-mundo-0823",
+      "fontesExtras": [
+        "https://agenciabrasil.ebc.com.br/saude/noticia/2026-05/brasil-bate-recorde-de-transplantes-em-2025"
+      ],
+      "imagemBoatoUrl": "",
+      "status": "rascunho",
+      "revisadoPor": ""
+    },
+    {
+      "id": "mds-0089",
+      "titulo": "Um só cientista brasileiro descobriu a doença, o parasita e o inseto",
+      "descricao": "Um médico teria descrito sozinho uma nova doença, o micróbio que a causa e o bicho que a transmite, algo nunca visto na medicina.",
+      "saibaMais": "O barbeiro é um inseto que costuma viver em frestas de casas de barro. A doença ligada a ele pode afetar o coração e ainda existe no Brasil.",
+      "veredito": "verdadeira",
+      "explicacao": "Verdadeira. Em 1909, Carlos Chagas descreveu o barbeiro, o parasita Trypanosoma cruzi e a doença que hoje leva seu nome. A Pesquisa FAPESP diz que o feito é considerado único na história da medicina. O portal da Fiocruz conta que ele foi indicado duas vezes ao Nobel, mas não ganhou. Para checar, vá à fonte: a Fiocruz guarda essa história.",
+      "tecnica": "fonte",
+      "tema": "saude",
+      "dificuldade": "dificil",
+      "fonteUrl": "https://revistapesquisa.fapesp.br/chagas-2/",
+      "fontesExtras": [
+        "https://chagas.fiocruz.br/?p=3680"
+      ],
+      "imagemBoatoUrl": "",
+      "status": "rascunho",
+      "revisadoPor": ""
+    },
+    {
+      "id": "mds-0090",
+      "titulo": "Vacina contra a gripe deixa a pessoa gripada",
+      "descricao": "Muita gente diz que tomou a vacina da gripe, ficou doente logo depois e, por isso, não toma mais.",
+      "saibaMais": "A vacina contra a gripe é aplicada todo ano, de graça, em campanhas do SUS. Ela é atualizada porque o vírus da gripe muda de um ano para o outro.",
+      "veredito": "falsa",
+      "explicacao": "Falsa. Segundo o Ministério da Saúde, na Agência Gov, a vacina é feita com vírus inativados, que não conseguem causar a doença. O Metrópoles cita o Butantan: a vacina não dá gripe. O que acontece é que outros vírus respiratórios circulam na mesma época, e a pessoa pode pegar um deles. Veja o contexto: ficar doente depois não quer dizer ficar doente por causa da vacina.",
+      "tecnica": "contexto",
+      "tema": "saude",
+      "dificuldade": "facil",
+      "fonteUrl": "https://agenciagov.ebc.com.br/noticias/202604/alerta-vacina-da-gripe-nao-aumenta-risco-de-contrair-doenca",
+      "fontesExtras": [
+        "https://www.metropoles.com/saude/especialistas-falam-6-mitos-vacina-gripe"
+      ],
+      "imagemBoatoUrl": "",
+      "status": "rascunho",
+      "revisadoPor": ""
+    },
+    {
+      "id": "mds-0091",
+      "titulo": "Estalar os dedos causa artrite nas mãos",
+      "descricao": "Pais e avós avisam: quem tem a mania de estalar os dedos vai ter as juntas inchadas e deformadas na velhice.",
+      "saibaMais": "O estalo vem das articulações, onde há um líquido que lubrifica os ossos. A artrite é uma inflamação das juntas que causa dor e rigidez.",
+      "veredito": "falsa",
+      "explicacao": "Falsa. Um médico dos EUA estalou só os dedos de uma mão por cerca de 50 anos e não achou artrite em nenhuma das duas, conta a Xataka. Um estudo com 215 pessoas também não viu ligação, diz o Tua Saúde, que cita a Sociedade Brasileira de Reumatologia sobre as causas reais. Confira a fonte: o que todo mundo repete não é o que os estudos mostram.",
+      "tecnica": "fonte",
+      "tema": "saude",
+      "dificuldade": "medio",
+      "fonteUrl": "https://www.xataka.com.br/ciencia/um-medico-passou-50-anos-estalando-os-dedos-para-demonstrar-que-isso-nao-causa-artrite-em-hipotese-alguma",
+      "fontesExtras": [
+        "https://www.tuasaude.com/news/2026/09/06/estalar-os-dedos-com-frequencia-aumenta-o-risco-de-artrite-nas-maos/"
+      ],
+      "imagemBoatoUrl": "",
+      "status": "rascunho",
+      "revisadoPor": ""
+    },
+    {
+      "id": "mds-0092",
+      "titulo": "Chuva de meteoritos no sertão virou caça ao tesouro",
+      "descricao": "Fotos mostram moradores de uma cidade de Pernambuco com pedras vindas do espaço, vendidas até para colecionadores estrangeiros.",
+      "saibaMais": "Meteoritos são pedaços de rocha do espaço que atravessam a atmosfera e chegam ao chão. A maioria cai no mar ou em áreas sem ninguém.",
+      "veredito": "verdadeira",
+      "explicacao": "Verdadeira. Em 19 de agosto de 2020, uma chuva de meteoritos caiu em Santa Filomena (PE); a maior pedra tinha 38 kg, informa a Folha de Pernambuco. O Diário de Pernambuco conta que muitos moradores venderam pedras, até a estrangeiros. Um pedaço foi para o Museu Nacional, diz o Brasil de Fato. Para checar uma foto assim, veja se jornais da região contaram a mesma história.",
+      "tecnica": "imagem",
+      "tema": "ciencia",
+      "dificuldade": "dificil",
+      "fonteUrl": "https://www.folhape.com.br/noticias/queda-de-meteoritos-provoca-corrida-por-pedras-no-sertao-de/153427/",
+      "fontesExtras": [
+        "https://www.diariodepernambuco.com.br/noticia/vidaurbana/2020/09/a-caca-aos-meteoritos-que-revirou-a-vida-em-santa-filomena-no-sertao.html",
+        "https://www.brasildefato.com.br/2023/04/13/meteorito-encontrado-em-pernambuco-em-2020-passa-a-integrar-colecao-do-museu-nacional/"
+      ],
+      "imagemBoatoUrl": "",
+      "status": "rascunho",
+      "revisadoPor": ""
+    },
+    {
+      "id": "mds-0093",
+      "titulo": "Alunos do ensino médio descobrem asteroides e são premiados pela NASA",
+      "descricao": "Estudantes de escolas brasileiras teriam achado asteroides analisando imagens de telescópios, num programa ligado à agência espacial dos EUA.",
+      "saibaMais": "Asteroides são rochas que giram em torno do Sol. Milhares deles ficam entre Marte e Júpiter, e muitos ainda não foram catalogados.",
+      "veredito": "verdadeira",
+      "explicacao": "Verdadeira. Segundo o Olhar Digital, cinco alunos de 16 e 17 anos de um colégio de Salvador acharam seis asteroides no programa Caça Asteroides, do MCTI, e foram premiados em 2024. Em 2021, o jornal O Povo contou o caso de uma aluna de 16 anos de escola pública de SP. As descobertas ainda passam por confirmação. Procure a fonte: o programa é oficial.",
+      "tecnica": "fonte",
+      "tema": "ciencia",
+      "dificuldade": "medio",
+      "fonteUrl": "https://olhardigital.com.br/2024/11/08/ciencia-e-espaco/estudantes-brasileiros-descobrem-asteroides-e-sao-premiados-pela-nasa/",
+      "fontesExtras": [
+        "https://www.opovo.com.br/noticias/brasil/2021/01/22/estudante-brasileira-descobre-asteroide.html"
+      ],
+      "imagemBoatoUrl": "",
+      "status": "rascunho",
+      "revisadoPor": ""
+    },
+    {
+      "id": "mds-0094",
+      "titulo": "Muralha da China é a única obra humana vista do espaço a olho nu",
+      "descricao": "Livros e professores repetem que, lá de cima, astronautas conseguem enxergar a muralha sem nenhum equipamento.",
+      "saibaMais": "A Grande Muralha da China tem mais de 20 mil km de extensão e foi construída ao longo de séculos para proteger o território chinês.",
+      "veredito": "falsa",
+      "explicacao": "Falsa. A National Geographic Brasil cita a NASA: a muralha é difícil ou impossível de ver da órbita sem lentes potentes. A Catraca Livre explica que, a 400 km de altura, ela é estreita demais para o olho humano. Quando aparece em fotos feitas do espaço, é com lentes de longo alcance. Olhe a imagem com atenção: foto com zoom não é o que o olho vê.",
+      "tecnica": "imagem",
+      "tema": "ciencia",
+      "dificuldade": "dificil",
+      "fonteUrl": "https://www.nationalgeographicbrasil.com/historia/2023/07/visivel-do-espaco-entenda-essa-e-outras-curiosidades-sobre-a-grande-muralha-da-china",
+      "fontesExtras": [
+        "https://catracalivre.com.br/noticias/muralha-da-china-do-espaco/"
+      ],
+      "imagemBoatoUrl": "",
+      "status": "rascunho",
+      "revisadoPor": ""
+    },
+    {
+      "id": "mds-0095",
+      "titulo": "Peixe tem memória de só três segundos",
+      "descricao": "Por isso o peixinho do aquário daria voltas sem parar: a cada volta, esqueceria tudo e acharia o lugar novo.",
+      "saibaMais": "A ideia ficou ainda mais famosa com a Dory, a personagem esquecida dos filmes Procurando Nemo e Procurando Dory.",
+      "veredito": "falsa",
+      "explicacao": "Falsa. O Olhar Digital reúne estudos: na UFRN, peixes-donzela reconheceram vizinhos por até 10 dias; na Austrália, a perca-prateada lembrou de predadores por até 12 meses. O jornal O Povo cita peixes-dourados que aprenderam a evitar choques e ciclídeos que lembraram onde comiam por 12 dias. Confira a fonte: busque estudos, não ditados.",
+      "tecnica": "fonte",
+      "tema": "ciencia",
+      "dificuldade": "facil",
+      "fonteUrl": "https://olhardigital.com.br/2025/04/12/ciencia-e-espaco/e-verdade-que-a-memoria-dos-peixes-dura-apenas-3-segundos/",
+      "fontesExtras": [
+        "https://www.opovo.com.br/trends/?p=30634"
+      ],
+      "imagemBoatoUrl": "",
+      "status": "rascunho",
+      "revisadoPor": ""
+    },
+    {
+      "id": "mds-0096",
+      "titulo": "\"A cobra vai fumar\" nasceu de piada sobre o Brasil ir à guerra",
+      "descricao": "Antes de o país mandar soldados à Segunda Guerra, diziam que era mais fácil uma cobra fumar. Os soldados teriam adotado a frase.",
+      "saibaMais": "Hoje, \"a cobra vai fumar\" quer dizer que a coisa vai ficar séria ou agitada. A Segunda Guerra Mundial durou de 1939 a 1945.",
+      "veredito": "verdadeira",
+      "explicacao": "Verdadeira. A Pesquisa FAPESP registra a piada da época: era mais fácil ver uma cobra fumando do que o Brasil mandar tropas. O Diário do Rio conta que os pracinhas da FEB viraram o jogo, com o grito \"a cobra vai fumar\" e uma cobra de cachimbo bordada no uniforme. Veja o contexto: a expressão de hoje nasceu de uma ironia dos anos 1940.",
+      "tecnica": "contexto",
+      "tema": "historia",
+      "dificuldade": "medio",
+      "fonteUrl": "https://revistapesquisa.fapesp.br/por-quem-a-cobra-fumou/",
+      "fontesExtras": [
+        "https://diariodorio.com/29-de-abril-de-1945-a-cobra-fumou-ha-80-anos/"
+      ],
+      "imagemBoatoUrl": "",
+      "status": "rascunho",
+      "revisadoPor": ""
+    },
+    {
+      "id": "mds-0097",
+      "titulo": "Brasília foi inaugurada menos de quatro anos depois do início das obras",
+      "descricao": "A nova capital do Brasil teria sido erguida no Planalto Central e inaugurada menos de quatro anos depois do começo da construção.",
+      "saibaMais": "Antes de Brasília, a capital do Brasil era o Rio de Janeiro. Os trabalhadores que vieram de vários estados para erguer a cidade ficaram conhecidos como candangos.",
+      "veredito": "verdadeira",
+      "explicacao": "Verdadeira. As obras começaram em 1956, e Brasília foi inaugurada em 21 de abril de 1960, informa o Toda Matéria. O Congresso em Foco diz que os candangos ergueram a cidade em três anos e alguns meses. A inauguração não foi o fim: ainda havia muito a fazer. Confira as datas: do início da obra à inauguração, foram menos de quatro anos.",
+      "tecnica": "data",
+      "tema": "historia",
+      "dificuldade": "medio",
+      "fonteUrl": "https://www.congressoemfoco.com.br/noticia/45990/brasilia-de-a-a-z-o-que-diz-o-c",
+      "fontesExtras": [
+        "https://www.todamateria.com.br/a-construcao-de-brasilia/"
+      ],
+      "imagemBoatoUrl": "",
+      "status": "rascunho",
+      "revisadoPor": ""
+    },
+    {
+      "id": "mds-0098",
+      "titulo": "Brasil já teve um imperador que começou a governar aos 14 anos",
+      "descricao": "Para acabar com uma crise, políticos teriam declarado um adolescente adulto antes do tempo para ele assumir o trono.",
+      "saibaMais": "O Brasil foi um império de 1822 a 1889, quando a República foi proclamada. Nesse período, teve só dois imperadores.",
+      "veredito": "verdadeira",
+      "explicacao": "Verdadeira. Dom Pedro II tinha 5 anos quando o pai abdicou, em 1831, e a Constituição exigia 18 anos. Em julho de 1840, o Senado antecipou sua maioridade, e ele assumiu aos 14, informa a Agência Senado. O Politize lembra que o episódio ficou conhecido como Golpe da Maioridade. Confira as datas: de 1831 a 1840, o país foi governado por regentes.",
+      "tecnica": "data",
+      "tema": "historia",
+      "dificuldade": "facil",
+      "fonteUrl": "https://www12.senado.leg.br/noticias/infomaterias/2024/03/senado-participou-dos-momentos-mais-importantes-do-brasil-imperio",
+      "fontesExtras": [
+        "https://www.politize.com.br/golpe-da-maioridade/"
+      ],
+      "imagemBoatoUrl": "",
+      "status": "rascunho",
+      "revisadoPor": ""
+    },
+    {
+      "id": "mds-0099",
+      "titulo": "Foto mostra inscrição fenícia em montanha do Rio de Janeiro",
+      "descricao": "Marcas na Pedra da Gávea seriam letras deixadas por navegadores fenícios, prova de que eles chegaram aqui antes dos portugueses.",
+      "saibaMais": "A Pedra da Gávea é uma montanha de granito à beira-mar, no Rio de Janeiro. Vista de certo ângulo, parte dela parece um rosto humano.",
+      "veredito": "falsa",
+      "explicacao": "Falsa. A Aventuras na História explica que a ideia vem de uma leitura dos anos 1920 e que especialistas atribuem as marcas à erosão da rocha pela chuva. O historiador Euges Lima, no Imirante, diz que os traços seguem fraturas naturais do granito e não formam um texto coerente. Olhe a imagem com cuidado: o cérebro vê letras e rostos onde há só pedra.",
+      "tecnica": "imagem",
+      "tema": "historia",
+      "dificuldade": "medio",
+      "fonteUrl": "https://aventurasnahistoria.com.br/?p=244822",
+      "fontesExtras": [
+        "https://m.imirante.com/maranhao/sao-luis/2026/07/22/especialmaranhao-pedra-da-gavea-entre-a-geologia-e-a-hipotese-fenicia"
+      ],
+      "imagemBoatoUrl": "",
+      "status": "rascunho",
+      "revisadoPor": ""
+    },
+    {
+      "id": "mds-0100",
+      "titulo": "Linguagem dos jogos do Roblox nasceu numa universidade do Rio",
+      "descricao": "A linguagem de programação por trás dos jogos criados no Roblox teria vindo de uma linguagem inventada por brasileiros na PUC-Rio.",
+      "saibaMais": "No Roblox, os próprios jogadores criam jogos e escrevem os comandos deles em código. Linguagens de programação são o jeito de dar ordens a um computador.",
+      "veredito": "verdadeira",
+      "explicacao": "Verdadeira. A Lua foi criada em 1993 na PUC-Rio, diz o site oficial da linguagem, que cita jogos como World of Warcraft e Angry Birds. A documentação do Roblox chama a Luau, usada lá, de descendente da Lua. A Petrobras, parceira do projeto, também cita o Roblox. Para checar, vá à fonte: o site oficial e a documentação da própria empresa.",
+      "tecnica": "fonte",
+      "tema": "tecnologia",
+      "dificuldade": "dificil",
+      "fonteUrl": "https://lua.org/portugues.html",
+      "fontesExtras": [
+        "https://create.roblox.com/docs/pt-br/learn/more/luau",
+        "https://petrobras.com.br/w/web-stories/tecnologia/linguagem-da-lua"
+      ],
+      "imagemBoatoUrl": "",
+      "status": "rascunho",
+      "revisadoPor": ""
+    },
+    {
+      "id": "mds-0101",
+      "titulo": "Fechar todos os aplicativos abertos economiza a bateria do celular",
+      "descricao": "A dica passa de mão em mão: feche os apps em segundo plano sempre que puder, e a bateria vai durar mais.",
+      "saibaMais": "Celulares Android e iPhone mostram uma lista dos apps usados por último. Dali, dá para fechar um por um ou todos de uma vez.",
+      "veredito": "falsa",
+      "explicacao": "Falsa. Em 2016, um vice-presidente da Apple respondeu \"não\" quando perguntaram se fechar apps ajuda a bateria, conta o Olhar Digital. O Canaltech explica que o sistema já congela os apps em segundo plano; fechar e abrir de novo gasta mais. A exceção são apps que trabalham escondidos, como GPS. Procure a fonte: quem faz o sistema sabe como ele funciona.",
+      "tecnica": "fonte",
+      "tema": "tecnologia",
+      "dificuldade": "medio",
+      "fonteUrl": "https://canaltech.com.br/apps/e-mito-que-fechar-todos-os-apps-economiza-a-bateria-do-celular-descubra/",
+      "fontesExtras": [
+        "https://olhardigital.com.br/2016/03/10/noticias/fechar-aplicativos-para-economizar-bateria-e-mito-diz-apple/"
+      ],
+      "imagemBoatoUrl": "",
+      "status": "rascunho",
+      "revisadoPor": ""
+    },
+    {
+      "id": "mds-0102",
+      "titulo": "Aba anônima deixa você invisível na internet",
+      "descricao": "Basta abrir uma janela anônima no navegador para ninguém, nem a escola nem a operadora de internet, saber quais sites você visitou.",
+      "saibaMais": "Os navegadores têm um modo de navegação privada, que no Chrome se chama modo anônimo. Ele abre uma janela separada, com visual escuro.",
+      "veredito": "falsa",
+      "explicacao": "Falsa. A própria ajuda do Google diz que o modo anônimo não deixa ninguém invisível: só não guarda histórico e cookies no aparelho. Sites, a escola, o empregador e o provedor de internet ainda podem ver a atividade. O Canaltech confirma. Veja o contexto: esconder de quem usa o mesmo aparelho não é esconder da rede.",
+      "tecnica": "contexto",
+      "tema": "tecnologia",
+      "dificuldade": "facil",
+      "fonteUrl": "https://support.google.com/chrome/answer/95464?hl=pt-BR",
+      "fontesExtras": [
+        "https://canaltech.com.br/apps/e-verdade-que-a-guia-anonima-te-deixa-invisivel-na-internet-entenda/"
+      ],
+      "imagemBoatoUrl": "",
+      "status": "rascunho",
+      "revisadoPor": ""
+    },
+    {
+      "id": "mds-0103",
+      "titulo": "\"Pelé\" virou palavra do dicionário e quer dizer excepcional",
+      "descricao": "Um dicionário da língua portuguesa teria incluído o nome do jogador como adjetivo para quem é único e incomparável.",
+      "saibaMais": "Pelé foi tricampeão mundial com a seleção brasileira, em 1958, 1962 e 1970. Ele morreu em dezembro de 2022, aos 82 anos.",
+      "veredito": "verdadeira",
+      "explicacao": "Verdadeira. Em abril de 2023, o dicionário Michaelis incluiu \"pelé\" como adjetivo: excepcional, incomparável, único, como em \"ele é o Pelé da medicina\", informam o Correio Braziliense e A Gazeta. A entrada veio após uma campanha com mais de 100 mil assinaturas. Confira a data: a mudança veio poucos meses depois da morte do Rei.",
+      "tecnica": "data",
+      "tema": "curiosidades",
+      "dificuldade": "facil",
+      "fonteUrl": "https://www.correiobraziliense.com.br/esportes/2023/04/5090103-pele-se-torna-termo-oficial-e-e-a-nova-palavra-do-dicionario-michaelis.html",
+      "fontesExtras": [
+        "https://www.agazeta.com.br/futebol/pele-vira-adjetivo-e-e-inserido-no-dicionario-michaelis-0423"
+      ],
+      "imagemBoatoUrl": "",
+      "status": "rascunho",
+      "revisadoPor": ""
+    },
+    {
+      "id": "mds-0104",
+      "titulo": "Dirigir descalço dá multa e pontos na carteira",
+      "descricao": "Quem tira o sapato para dirigir estaria cometendo infração de trânsito, com multa e pontos na carteira de motorista.",
+      "saibaMais": "O Código de Trânsito Brasileiro lista o que motoristas podem e não podem fazer ao volante. A carteira é suspensa quando os pontos passam do limite.",
+      "veredito": "falsa",
+      "explicacao": "Falsa. O Código de Trânsito não fala em dirigir descalço, e não há multa para isso, explicam o Olhar Digital e o AutoPapo. A infração é usar calçado que não se firma no pé, como chinelo: multa média e 4 pontos. Se um acidente for causado pela falta de calçado, porém, o motorista pode responder. Veja o contexto: a regra é sobre o chinelo, não sobre o pé.",
+      "tecnica": "contexto",
+      "tema": "curiosidades",
+      "dificuldade": "dificil",
+      "fonteUrl": "https://olhardigital.com.br/2025/10/24/carros-e-tecnologia/pode-dirigir-descalco-ou-de-chinelo-entenda-as-regras-para-moto-carro-e-caminhao/",
+      "fontesExtras": [
+        "https://autopapo.com.br/noticia/pode-dirigir-descalco-chinelos/"
+      ],
+      "imagemBoatoUrl": "",
+      "status": "rascunho",
+      "revisadoPor": ""
+    },
+    {
+      "id": "mds-0105",
+      "titulo": "Carnaval é feriado nacional garantido por lei",
+      "descricao": "Na terça de Carnaval, todo trabalhador do país teria direito, por lei federal, a folgar, como no Natal e no 7 de Setembro.",
+      "saibaMais": "Feriados nacionais são definidos por lei federal. Além deles, estados e municípios podem ter feriados próprios, como o aniversário da cidade.",
+      "veredito": "falsa",
+      "explicacao": "Falsa. A lei federal de feriados, de 1949, não inclui o Carnaval, explica o SBT News. Na maior parte do país ele é ponto facultativo: a folga depende do empregador, diz o Olhar Digital. Estados e cidades podem torná-lo feriado por lei local, como o Rio de Janeiro fez com a terça-feira. Veja o contexto: folga comum não é feriado nacional.",
+      "tecnica": "contexto",
+      "tema": "curiosidades",
+      "dificuldade": "dificil",
+      "fonteUrl": "https://sbtnews.sbt.com.br/noticia/brasil/carnaval-e-feriado-ou-ponto-facultativo-entenda-o-que-diz-a-lei",
+      "fontesExtras": [
+        "https://olhardigital.com.br/2025/02/24/pro/carnaval-e-feriado-ou-ponto-facultativo-entenda-como-fica-calendario-para-2025/"
+      ],
+      "imagemBoatoUrl": "",
+      "status": "rascunho",
+      "revisadoPor": ""
+    },
+    {
+      "id": "mds-0106",
+      "titulo": "Foto mostra pinguins em praia do litoral brasileiro",
+      "descricao": "Imagem compartilhada nas redes mostraria pinguins na areia de uma praia do Sul do Brasil, no meio do inverno.",
+      "saibaMais": "Pinguins vivem no Hemisfério Sul. Muita gente os associa só à Antártida, mas há grandes colônias também na Argentina e no Chile.",
+      "veredito": "verdadeira",
+      "explicacao": "Verdadeira. Todo inverno, pinguins-de-magalhães saem da Patagônia em busca de comida e águas mais amenas e chegam ao litoral do Sul e do Sudeste, informa a CNN Brasil. A Agência FAPESP diz que alguns chegaram até o Ceará. Muitos chegam exaustos da viagem. Busque a imagem: jornais e pesquisadores registram o fato todo ano.",
+      "tecnica": "imagem",
+      "tema": "meio-ambiente",
+      "dificuldade": "medio",
+      "fonteUrl": "https://www.cnnbrasil.com.br/nacional/brasil/mais-de-3-200-pinguins-morreram-no-litoral-brasileiro-em-2025/",
+      "fontesExtras": [
+        "https://agencia.fapesp.br/index.php/viagem-sem-volta/18481"
+      ],
+      "imagemBoatoUrl": "",
+      "status": "rascunho",
+      "revisadoPor": ""
+    },
+    {
+      "id": "mds-0107",
+      "titulo": "Foto mostra árvore da Amazônia da altura de um prédio de 30 andares",
+      "descricao": "Pesquisadores teriam chegado a uma árvore com mais de 88 metros de altura, depois de dias de viagem por rios e mata.",
+      "saibaMais": "A Amazônia é a maior floresta tropical do mundo e abriga milhares de espécies de árvores. Muitas áreas dela nunca foram visitadas por cientistas.",
+      "veredito": "verdadeira",
+      "explicacao": "Verdadeira. É um angelim-vermelho de cerca de 88,5 metros, na divisa do Pará com o Amapá, a maior árvore conhecida da Amazônia. A National Geographic Brasil conta que uma expedição chegou até ela em 2022, após 15 dias de viagem; o Olhar Digital diz que ela foi detectada em 2019 por varredura a laser. Busque a imagem: veículos sérios mostram a mesma árvore.",
+      "tecnica": "imagem",
+      "tema": "meio-ambiente",
+      "dificuldade": "facil",
+      "fonteUrl": "https://www.nationalgeographicbrasil.com/meio-ambiente/2023/03/qual-a-arvore-mais-alta-da-amazonia",
+      "fontesExtras": [
+        "https://olhardigital.com.br/2025/10/02/ciencia-e-espaco/qual-e-a-arvore-mais-alta-encontrada-na-amazonia/"
+      ],
+      "imagemBoatoUrl": "",
+      "status": "rascunho",
+      "revisadoPor": ""
+    },
+    {
+      "id": "mds-0108",
+      "titulo": "Vídeo mostra neve cobrindo rodovia no interior de São Paulo",
+      "descricao": "Gravação mostraria a pista de uma rodovia em Pirassununga (SP) toda branca, depois de nevar em pleno mês de maio.",
+      "saibaMais": "No Brasil, a neve é rara e aparece em poucos lugares, quase sempre em cidades altas da Serra Gaúcha e da Serra Catarinense, no inverno.",
+      "veredito": "falsa",
+      "explicacao": "Falsa. O Aos Fatos achou o vídeo original no Kwai: era granizo de uma tempestade de 9 de outubro de 2021, e o Inmet disse que não havia condição para neve em maio de 2022. O Metrópoles noticiou o temporal com granizo naquela data. Veja a data: o vídeo tinha meses e mostrava outra coisa.",
+      "tecnica": "data",
+      "tema": "meio-ambiente",
+      "dificuldade": "facil",
+      "fonteUrl": "https://www.aosfatos.org/noticias/granizo-pirassununga-neve/",
+      "fontesExtras": [
+        "https://www.metropoles.com/brasil/tornado-o-que-e-a-microexplosao-que-causou-destruicao-no-interior-de-sp"
+      ],
+      "imagemBoatoUrl": "",
+      "status": "rascunho",
+      "revisadoPor": ""
+    }
+  ],
+  "descartadasNaCriacao": [
+    {
+      "titulo": "Capoeira já foi crime no Brasil, com pena de prisão",
+      "motivo": "Trocada pelo critério do revisor de 2026-12-07: verdadeira só no passado (hoje a capoeira é patrimônio). Fontes conferidas: Câmara Municipal de SP (Apartes) e Politize. Substituída em mds-0097 pela inauguração de Brasília."
+    },
+    {
+      "titulo": "Aquífero Guarani vai ser vendido para multinacionais",
+      "motivo": "O Comprova classificou como enganoso, não falso: havia um projeto sobre mercado de águas. Gabarito com nuance, e o boato mira governos específicos (tema partidário fora de politica)."
+    },
+    {
+      "titulo": "Vídeo mostra criatura humanoide achada no rio Madeira (RO)",
+      "motivo": "Só uma checagem brasileira abriu (Aos Fatos). A segunda (Maldita.es) trata de outra versão do boato; e o boneco pode assustar crianças no estande."
+    },
+    {
+      "titulo": "Lagartixa que passa na roupa causa cobreiro",
+      "motivo": "Não achei checagem nem fonte médica que desminta a crença diretamente."
+    },
+    {
+      "titulo": "Quem não vota tem o CPF cancelado",
+      "motivo": "Gabarito com nuance: o CPF não é cancelado, mas fica pendente de regularização quando o título é cancelado."
+    },
+    {
+      "titulo": "Fotografar o comprovante de votação é crime eleitoral",
+      "motivo": "Uma só checagem (Aos Fatos, 2018); não achei segunda fonte independente."
+    },
+    {
+      "titulo": "Poema \"Sinto vergonha de mim\" foi escrito por Rui Barbosa",
+      "motivo": "Não achei checagem que confirme a autoria real; só sites de poesia com a atribuição."
+    },
+    {
+      "titulo": "Moeda de R$ 1 rara vale R$ 1 mil",
+      "motivo": "Algumas moedas valem mais para colecionadores e os valores variam muito; gabarito discutível."
+    },
+    {
+      "titulo": "Mosquito da dengue não passa do terceiro andar",
+      "motivo": "Não consegui abrir a página da Fiocruz que desmentiria; fontes restantes fracas."
+    },
+    {
+      "titulo": "Tardígrado sobrevive no vácuo do espaço",
+      "motivo": "Repete o formato de bicho curioso do lote 2 (polvo, água-viva imortal)."
+    },
+    {
+      "titulo": "Brasil tem um dos aceleradores de partículas mais avançados do mundo (Sirius)",
+      "motivo": "As páginas abertas não confirmam a comparação com outros países; Gazeta SP respondeu 403."
+    },
+    {
+      "titulo": "Águas dos rios Negro e Solimões correm lado a lado sem se misturar",
+      "motivo": "Seria o terceiro tema de rios da Amazônia, depois de mds-0081 e mds-0083; fato ensinado na escola, pouco surpreendente."
+    },
+    {
+      "titulo": "Foto mostra astronautas da Artemis II gravando em estúdio",
+      "motivo": "Repete o tema da farsa da ida à Lua (mds-0070) e é um caso de 2026, ainda preso ao momento."
+    },
+    {
+      "titulo": "Jovem de 16 anos que tirou o título é obrigado a votar",
+      "motivo": "É dúvida comum, não boato com checagem formal."
+    }
+  ]
+}
