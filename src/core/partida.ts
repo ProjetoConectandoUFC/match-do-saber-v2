@@ -285,6 +285,22 @@ export function cardSaindo(estado: Estado): boolean {
   return false;
 }
 
+/** O que vem depois do resultado: outro card, o placar (resumo) ou o próximo passo do treino (AC-4.11). */
+export type ProximoDoResultado = 'card' | 'placar' | 'treino';
+
+/**
+ * Barra de tempo do feedback (AC-4.11, v13.5.0): quanto falta para o resultado acabar, sobre o total do resultado
+ * (carimbada + tempo configurado, `resultadoMs`). Enquanto o card sai (`cardSaindo`), fica cheia. Fora do feedback, `null`.
+ */
+export function tempoDoResultado(estado: Estado): { restanteMs: number; totalMs: number; proximo: ProximoDoResultado } | null {
+  if (estado.tela !== 'feedback' && estado.tela !== 'tutorialFeedback') return null;
+  const restanteMs = Math.min(estado.restanteMs, estado.resultadoMs);
+  const proximo: ProximoDoResultado = estado.tela === 'tutorialFeedback'
+    ? 'treino'
+    : estado.indice + 1 < estado.partida.cards.length ? 'card' : 'placar';
+  return { restanteMs, totalMs: estado.resultadoMs, proximo };
+}
+
 /**
  * O centro do jogador é medido ao sair da calibração (FR-2): nas Cartas, para a abertura do fan (v13.0.0); na Clássica
  * (AC-18.4), para o 1º card ou, com o tutorial, para o treino (v12.1.0).

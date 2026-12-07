@@ -5594,6 +5594,14 @@ Spec: Story 19 (AC-19.1 a AC-19.9), FR-21, AC-4.9, AC-5.x (resumo), FR-5, FR-11.
 - 54.6 Sons: baque do carimbo e acerto com tom crescente pela sequência (`audio.ts`, respeitando som e volume).
 - 54.7 Testes: componentes (efeitos presentes/ausentes por intensidade e com `prefers-reduced-motion`), E2E de feedback com sequência, E2E de cadência com intensidade Alta (AC-19.9), capturas em `docs/visual/capturas/v13-juice/`.
 
+## Phase 55 (added v13.5.0): Barra de tempo no feedback
+
+Spec: AC-4.11 (v13.5.0), AC-4.9, AC-9.25, FR-20 (o feedback não re-renderiza a cada tick). Pedido do responsável em 2026-12-07.
+
+- 55.1 `partida.ts` (puro): `tempoDoResultado(estado)` devolve o tempo restante e o total do resultado no feedback e no feedback de treino (cheio durante a saída do card) e o que vem depois (próximo card, placar ou treino); testes de fronteira.
+- 55.2 `Telas.tsx`: `BarraFeedback` fina na base, com o texto de AC-4.11; renderizada pelo `App` ao lado do feedback, para o `TelaFeedback` memorizado não re-renderizar a cada tick; o conteúdo do feedback sobe a altura da barra. Testes de componente.
+- 55.3 E2E: no feedback aparece "Próxima em N s" e, no último card, "Placar em N s".
+
 
 ## Quickstart Validation
 
@@ -5702,3 +5710,4 @@ npm run dev              # abre http://localhost:5173, permitir câmera
 | 13.3.0 | 52 | Adicionada: performance — detecção fora do laço de desenho (worker), menos re-render e Diagnóstico separado |
 | 13.4.0 | 53 | Adicionada: Cartas como padrão e Clássica fora do E2E |
 | 13.4.0 | 54 | Adicionada: juice etapa 1 (carimbo, resultado, sequência, intensidade) |
+| 13.5.0 | 55 | Adicionada: barra de tempo no feedback (AC-4.11) |

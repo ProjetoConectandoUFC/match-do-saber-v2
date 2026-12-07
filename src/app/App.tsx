@@ -5,7 +5,9 @@ import { avisoSemNoticias, contarConteudo } from '../core/contagem';
 import { alternarDiagnostico, criarRegistro } from '../core/diagnostico';
 import { enderecoFontes, linhasDoResumo } from '../core/fontesRodada';
 import { URL_PUBLICA } from './enderecoPublico';
-import { TEMPOS, carimbando, cardSaindo, cartasNoFan, distribuindo, interfaceDoEstado, pontos, type Estado } from '../core/partida';
+import {
+  TEMPOS, carimbando, cardSaindo, cartasNoFan, distribuindo, interfaceDoEstado, pontos, tempoDoResultado, type Estado,
+} from '../core/partida';
 import { filtrarConteudo } from '../core/sorteio';
 import { baixarJson } from './baixar';
 import { CameraPreview } from './CameraPreview';
@@ -18,7 +20,7 @@ import type { FiltrosQuestoes } from '../core/questoes';
 import { PainelDiagnostico } from './PainelDiagnostico';
 import { criarRepositorio, repositorioWeb, type EstadoBanco, type RepositorioNoticias } from './repositorio';
 import { TelaCardClassico } from './CardClassico';
-import { BotaoSair, TelaAbertura, TelaCalibracao, TelaCard, TelaEspera, TelaFeedback, TelaFeedbackTutorial, TelaResumo } from './Telas';
+import { BarraFeedback, BotaoSair, TelaAbertura, TelaCalibracao, TelaCard, TelaEspera, TelaFeedback, TelaFeedbackTutorial, TelaResumo } from './Telas';
 import { perfilComoNoticia } from '../core/tutorial';
 import { PERFIS_TUTORIAL } from './perfisTutorial';
 import { useAjustes } from './useAjustes';
@@ -262,6 +264,8 @@ function Jogo({ repo, estadoBanco, onBancoAlterado }: {
     }
   }
 
+  const barraResultado = tempoDoResultado(estado);
+
   return (
     // `data-*`: o que o reducer diz da partida (AC-17.3, AC-17.6), para os E2E e para o fan (Fase 48). `data-juice`: a
     // intensidade efetiva dos efeitos (AC-19.1), para o CSS; os componentes leem a mesma por `useJuice` (./juice).
@@ -279,6 +283,8 @@ function Jogo({ repo, estadoBanco, onBancoAlterado }: {
       data-cartas-no-fan={cartasNoFan(estado)}
     >
       {tela}
+      {/* AC-4.11 (v13.5.0): fora do `TelaFeedback` memorizado, para só a barra mudar a cada tick (FR-20). */}
+      {barraResultado && <BarraFeedback {...barraResultado} />}
       {camera === 'indisponivel' && estado.tela !== 'espera' && (
         <p className={s.faixa}>Câmera indisponível — use as setas</p>
       )}

@@ -5,7 +5,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Projeto
 
 Match do Saber — jogo educativo de checagem de notícias para estudantes do ensino médio e jovens adultos, jogado num **estande de evento**: um notebook com webcam, um jogador por vez a ~1,5–2 m, escolhendo "verdadeira"/"falsa" por movimento do corpo. Roda como app de desktop (Electron, offline) e como PWA (versão web, GitHub Pages).
-Missão e princípios: `.claude/memory/foundation.md`. Fluxo SDD: `.claude/CLAUDE.md`. Estado atual: spec **v12.0.1** (`docs/specs/001-jogo-estande/spec.md`, fases 42 a 45 no `plan.md`); o que aconteceu em cada dia está em `.claude/memory/expediente/` (índice em `.claude/memory/MEMORY.md`). Estado até a v11.0.0 e pendências antigas: `.claude/memory/estado-v10.md`; histórico até a v8.2.0 e verificações de hardware antigas: `.claude/memory/mvp-status-fase7.md`.
+Missão e princípios: `.claude/memory/foundation.md`. Fluxo SDD: `.claude/CLAUDE.md`. Estado atual: spec **v13.5.0** (`docs/specs/001-jogo-estande/spec.md`; as fases mais recentes no `plan.md` são a 52, performance, a 53 e a 54, juice, e a 55, barra no feedback); a web publicada está na v13.4.0; o que aconteceu em cada dia está em `.claude/memory/expediente/` (índice em `.claude/memory/MEMORY.md`). Estado até a v11.0.0 e pendências antigas: `.claude/memory/estado-v10.md`; histórico até a v8.2.0 e verificações de hardware antigas: `.claude/memory/mvp-status-fase7.md`.
 
 ## Comandos
 
