@@ -6,7 +6,7 @@ import { FAIXAS, faixaDeAcertos, type Faixa } from '../core/faixas';
 import type { LinhaResumo } from '../core/fontesRodada';
 import { LETRA_MANCHETE, LETRA_VERSO, maiorTamanhoQueCabe } from '../core/carta';
 import { FAN, PIVO_NA_MESA, poseCartaDistribuida, progresso as progressoDe } from '../core/fan';
-import { TEMPOS, mensagemResumo, type Resultado } from '../core/partida';
+import { TEMPOS, mensagemResumo, type ProximoDoResultado, type Resultado } from '../core/partida';
 import { feedbackTutorial, type IlustracaoPerfil } from '../core/tutorial';
 import { TECNICA_ROTULO, type Noticia, type Veredito } from '../core/types';
 import { FiltroFoto } from './FiltroFoto';
@@ -193,6 +193,23 @@ export function BarraTempo({ restanteMs, totalMs, alerta }: { restanteMs: number
     <div className={alerta ? `${s.barraTempo} ${s.barraAlerta}` : s.barraTempo} role="timer" aria-label="Tempo restante">
       <div className={s.barraPreenchida} style={{ width: `${fracao * 100}%` }} />
       <span className={s.barraSegundos}>{`${Math.ceil(restanteMs / 1000)} s`}</span>
+    </div>
+  );
+}
+
+const ROTULO_PROXIMO: Record<ProximoDoResultado, string> = { card: 'Próxima', placar: 'Placar', treino: 'Próximo' };
+
+/**
+ * Barra de tempo do feedback (AC-4.11, v13.5.0): fina, na base da tela, esvazia no tempo do resultado e diz o que vem
+ * depois. O `App` a desenha ao lado do feedback, para o `TelaFeedback` memorizado não re-renderizar a cada tick (FR-20).
+ */
+export function BarraFeedback({ restanteMs, totalMs, proximo }: { restanteMs: number; totalMs: number; proximo: ProximoDoResultado }) {
+  const fracao = totalMs > 0 ? Math.max(0, Math.min(1, restanteMs / totalMs)) : 0;
+  const segundos = Math.max(0, Math.ceil(restanteMs / 1000));
+  return (
+    <div className={s.barraFeedback} role="timer" aria-label="Tempo até a próxima tela" data-barra-feedback>
+      <div className={s.barraFeedbackPreenchida} style={{ transform: `scaleX(${fracao})` }} />
+      <span className={s.barraFeedbackTexto}>{`${ROTULO_PROXIMO[proximo]} em ${segundos} s`}</span>
     </div>
   );
 }
