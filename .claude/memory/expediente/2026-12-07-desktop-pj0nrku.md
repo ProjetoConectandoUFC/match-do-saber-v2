@@ -1,6 +1,6 @@
 ---
 name: expediente-2026-12-07-desktop-pj0nrku
-description: Expediente de 2026-12-07 no DESKTOP-PJ0NRKU — performance (#17) e juice (#18) na develop; lotes 4, 5 e 6 revisados e fontes de todo o banco conferidas (#19, banco com 77); release v13.4.0 aberto (#20); fluxo de lotes com página de revisão e scripts/lotes
+description: Expediente de 2026-12-07 no DESKTOP-PJ0NRKU — performance (#17) e juice (#18) na develop; lotes 4, 5 e 6 revisados e fontes de todo o banco conferidas (#19, banco com 77); release v13.4.0 publicado (#20); fluxo de lotes com página de revisão e scripts/lotes
 metadata:
   type: project
 ---
@@ -13,7 +13,7 @@ metadata:
 - **#18 mesclado:** juice v13.4.0, com Cartas como padrão, os efeitos do feedback e a versão 13.4.0 no `package.json`.
   - O commit dos efeitos (`60a8c58`) dizia "não verificado". A verificação foi feita nesta máquina antes do merge: 1062/1062 unitários, E2E web com 85 passaram, 2 pulados e 0 falhas, e E2E desktop 4/4.
   - Cadência com o modelo real: mediana de 16,2 ms entre quadros. Thread principal: de 1,2 a 1,9 ms por quadro.
-- **#20 aberto:** release `develop` → `main` (v13.4.0). **Não foi mesclado**, porque publicar a web é decisão do responsável.
+- **#20 mesclado a pedido do responsável:** release `develop` → `main` (v13.4.0). O workflow "Publicar jogo" (build e deploy) passou, e a web em <https://projetoconectandoufc.github.io/match-do-saber-v2/> serve o banco de 77 notícias.
 - **Executável:** `out/Match do Saber-win32-x64/` gerado da develop, com 77 notícias embutidas.
 - **Ainda não testado no notebook Ryzen do estande:** o responsável não tem acesso a ele por agora.
 
@@ -40,6 +40,5 @@ O fluxo está descrito em `docs/operacao.md`, na seção "Lotes de notícias": r
 - As pastas extras `Desktop/mds-lote-5` e `mds-lote-6` foram removidas.
 
 ## Pendências
-- Mesclar o #20 para publicar a web, quando o responsável decidir.
 - Testar no notebook do estande: sentir os efeitos e ver as leituras por segundo no `?diagnostico`. Ao levar o executável para lá, copiar também o banco novo para `Documentos/Match do Saber`, porque o app não atualiza sozinho um arquivo que já existe.
 - Mecânica (decisões de 23/11): resposta pelos quadris, gestos de braço e barra de tempo no feedback.
