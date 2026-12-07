@@ -16,6 +16,8 @@
     "test": "vitest run",
     "sync": "tsx scripts/sync/main.ts",
     "fixture": "tsx scripts/fixture.ts",
+    "lote:importar": "tsx scripts/lotes/importar.ts",
+    "lote:aplicar": "tsx scripts/lotes/aplicar.ts",
     "e2e": "npm run fixture && npm run build && playwright test",
     "desktop": "npm run build:desktop && electron .",
     "build:desktop": "tsx scripts/preparar-assets.ts --banco-padrao && npm run build",
