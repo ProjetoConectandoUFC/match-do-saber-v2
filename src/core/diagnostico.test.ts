@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { alternarDiagnostico, criarRegistro, extrairPontos, type Amostra } from './diagnostico';
+import { alternarDiagnostico, criarRegistro, descreverAceleracao, extrairPontos, type Amostra } from './diagnostico';
 import type { Pose } from './gestos';
 
 const amostra = (t: number, over: Partial<Amostra> = {}): Amostra => ({
@@ -41,10 +41,15 @@ describe('criarRegistro', () => {
     expect(res.gestosRecentes).toEqual(['maosParaCima']);
     expect(r.ultima()!.t).toBe(6000);
   });
+  it('FR-20 (v13.3.0): quadros da tela e leituras de pose por segundo, separados (só o quadro que aplicou uma leitura tem deteccaoMs)', () => {
+    const r = criarRegistro();
+    for (let i = 0; i < 60; i++) r.adicionar(amostra(1000 + i * 16, { deteccaoMs: i % 4 === 0 ? 60 : null }));
+    expect(r.resumo(1000 + 59 * 16)).toMatchObject({ fps: 60, leiturasPorS: 15, deteccaoMediaMs: 60 });
+  });
   it('sem amostras com detecção, as médias são null', () => {
     const r = criarRegistro();
     r.adicionar(amostra(100, { deteccaoMs: null }));
-    expect(r.resumo(100)).toMatchObject({ fps: 1, deteccaoMediaMs: null, deteccaoMaxMs: null });
+    expect(r.resumo(100)).toMatchObject({ fps: 1, leiturasPorS: 0, deteccaoMediaMs: null, deteccaoMaxMs: null });
   });
   it('AC-12.4: exportar devolve versão, data e cópia das amostras', () => {
     const r = criarRegistro(60_000, () => '2026-10-28T12:00:00.000Z');
@@ -72,5 +77,34 @@ describe('alternarDiagnostico (AC-12.7, v10.3.0)', () => {
     const de_novo = alternarDiagnostico(undefined)!;
     expect(de_novo).not.toBe(r);
     expect(de_novo.exportar().amostras).toEqual([]);
+  });
+});
+
+// Performance (23/11): saber se a detecção está na GPU ou emulada na CPU (WebGL por software).
+describe('descreverAceleracao', () => {
+  it('GPU com renderizador de hardware', () => {
+    expect(descreverAceleracao('GPU', 'ANGLE (AMD, AMD Radeon(TM) Graphics Direct3D11 vs_5_0 ps_5_0)'))
+      .toEqual({ software: false, texto: 'GPU · ANGLE (AMD, AMD Radeon(TM) Graphics Direct3D11 vs_5_0 ps_5_0)' });
+  });
+  it('GPU com WebGL emulado (SwiftShader, llvmpipe, Microsoft Basic Render) conta como software', () => {
+    for (const r of ['ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero)), SwiftShader driver)', 'llvmpipe (LLVM 15.0.7, 256 bits)', 'ANGLE (Microsoft, Microsoft Basic Render Driver Direct3D11)']) {
+      const a = descreverAceleracao('GPU', r);
+      expect(a.software).toBe(true);
+      expect(a.texto).toContain('emulada na CPU');
+    }
+  });
+  it('delegate CPU é software, com ou sem renderizador', () => {
+    expect(descreverAceleracao('CPU', null)).toEqual({ software: true, texto: 'CPU (a GPU falhou)' });
+  });
+  it('sem renderizador conhecido', () => {
+    expect(descreverAceleracao('GPU', null)).toEqual({ software: false, texto: 'GPU · renderizador desconhecido' });
+  });
+});
+
+describe('resumo: só o último segundo até `agora` (AC-12.3)', () => {
+  it('amostras depois de `agora` (o painel redesenha com o `agora` de até 500 ms atrás) não entram na conta', () => {
+    const r = criarRegistro();
+    for (let t = 0; t < 2000; t += 1000 / 60) r.adicionar(amostra(t, { deteccaoMs: null }));
+    expect(r.resumo(1000).fps).toBe(60);
   });
 });

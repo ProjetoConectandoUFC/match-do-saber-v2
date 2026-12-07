@@ -8,7 +8,8 @@ const fs = require('fs');
 const path = require('path');
 const { criarBancoLocal } = require('./banco-local.cjs');
 const { linkExterno } = require('./links.cjs');
-const { escutar } = require('./servidor.cjs');
+const { cabecalhosArquivo, escutar } = require('./servidor.cjs');
+const { aplicarSwitchesGpu } = require('./gpu.cjs');
 
 // Porta fixa para manter as configurações do jogo (localStorage é por origem); se ocupada, usa outra.
 const PORTA_PREFERIDA = 37425;
@@ -85,7 +86,7 @@ function tratar(req, res) {
   if (!arquivo.startsWith(DIST)) return enviar(res, 403, 'Proibido', 'text/plain');
   if (!fs.existsSync(arquivo) || fs.statSync(arquivo).isDirectory()) arquivo = path.join(DIST, 'index.html');
   const tipo = MIME[path.extname(arquivo).toLowerCase()] || 'application/octet-stream';
-  res.writeHead(200, { 'Content-Type': tipo });
+  res.writeHead(200, cabecalhosArquivo(tipo));
   fs.createReadStream(arquivo).pipe(res);
 }
 
@@ -95,6 +96,8 @@ const iniciarServidor = () => escutar(() => http.createServer(tratar), PORTA_PRE
 // ---------- Janela ----------
 // Sons tocam sem exigir um clique antes (FR-11).
 app.commandLine.appendSwitch('autoplay-policy', 'no-user-gesture-required');
+// Driver de vídeo integrado na lista de bloqueio do Chromium deixaria a detecção emulada na CPU (performance, 23/11).
+aplicarSwitchesGpu(app.commandLine);
 
 // Uma instância só.
 const unica = app.requestSingleInstanceLock();
