@@ -19,12 +19,12 @@ describe('banco padrão conteudo/noticias.csv', () => {
     expect(semCr(escreverCsv(banco))).toBe(semCr(texto));
   });
 
-  it('AC-7.7 (v12.0.0): lote 1 (10) + aprovadas do lote 3 (6) + aprovadas do lote 5 (24) são válidas e jogáveis, 20 verdadeiras e 20 falsas', () => {
+  it('AC-7.7 (v12.0.0): lote 1 (10) + aprovadas do lote 3 (6) + aprovadas dos lotes 5 (24) e 6 (24) são válidas e jogáveis, 32 verdadeiras e 32 falsas', () => {
     expect(validarBanco(banco).invalidas).toEqual([]);
     const jogo = jogaveis(banco);
-    expect(jogo).toHaveLength(40);
-    expect(jogo.filter((n) => n.veredito === 'verdadeira')).toHaveLength(20);
-    expect(jogo.filter((n) => n.tema === 'politica')).toHaveLength(11);
+    expect(jogo).toHaveLength(64);
+    expect(jogo.filter((n) => n.veredito === 'verdadeira')).toHaveLength(32);
+    expect(jogo.filter((n) => n.tema === 'politica')).toHaveLength(14);
   });
 
   it('AC-7.10 (v12.0.0): todas as notícias do banco padrão têm dificuldade (a do lote 1 é a proposta de 2026-11-10)', () => {
