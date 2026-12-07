@@ -1,21 +1,47 @@
 import { FilesetResolver, PoseLandmarker } from '@mediapipe/tasks-vision';
+import { descreverAceleracao, type Aceleracao } from '../core/diagnostico';
+import { esperaOcupada, lerDeteccaoFalsa, poseFalsa } from '../core/deteccaoFalsa';
 import type { Pose } from '../core/gestos';
+import { renderizadorWebgl } from './renderizador';
 
-export interface Rastreador { detectar(video: HTMLVideoElement, tMs: number): Pose[]; fechar(): void }
+export interface Rastreador {
+  detectar(video: HTMLVideoElement, tMs: number): Pose[];
+  fechar(): void;
+  /** Onde a detecção roda, para o ☰ › Diagnóstico (performance, 23/11). */
+  aceleracao?: Aceleracao;
+}
+
+/** Quantas pessoas o modelo procura por quadro (AC-1.5: o jogador central entre passantes). */
+export const NUM_POSES = 3;
 
 export async function criarRastreador(): Promise<Rastreador> {
+  // Fase 52.1 (v13.3.0): só nos E2E de cadência, uma detecção falsa de duração conhecida.
+  const falsa = lerDeteccaoFalsa(globalThis);
+  if (falsa) {
+    return {
+      aceleracao: { software: false, texto: `detecção falsa (${falsa.ms} ms)` },
+      detectar() { esperaOcupada(falsa.ms); return [poseFalsa()]; },
+      fechar() {},
+    };
+  }
   const base = import.meta.env.BASE_URL;
   const vision = await FilesetResolver.forVisionTasks(`${base}mediapipe/wasm`);
   const criar = (delegate: 'GPU' | 'CPU') =>
     PoseLandmarker.createFromOptions(vision, {
       baseOptions: { modelAssetPath: `${base}mediapipe/pose_landmarker_lite.task`, delegate },
       runningMode: 'VIDEO',
-      numPoses: 3,
+      numPoses: NUM_POSES,
     });
-  const landmarker = await criar('GPU').catch(() => criar('CPU'));
+  let delegate: 'GPU' | 'CPU' = 'GPU';
+  const landmarker = await criar('GPU').catch(() => {
+    delegate = 'CPU';
+    return criar('CPU');
+  });
+  const aceleracao = descreverAceleracao(delegate, renderizadorWebgl(() => document.createElement('canvas')));
   let ultimo = -1;
   let fechado = false;
   return {
+    aceleracao,
     detectar(video, tMs) {
       const t = Math.max(tMs, ultimo + 1);
       ultimo = t;
@@ -32,7 +58,9 @@ export async function criarRastreador(): Promise<Rastreador> {
 
 export async function abrirCamera(video: HTMLVideoElement, sinal?: AbortSignal): Promise<MediaStream> {
   const stream = await navigator.mediaDevices.getUserMedia({
-    video: { width: { ideal: 1280 }, height: { ideal: 720 }, facingMode: 'user' },
+    // 640×360 (performance, 23/11): o modelo reduz a imagem por dentro; 1280×720 só pesava o envio de cada quadro
+    // à GPU. 16:9 mantém o enquadramento da prévia e da foto do resumo.
+    video: { width: { ideal: 640 }, height: { ideal: 360 }, facingMode: 'user' },
     audio: false,
   });
   const parar = () => stream.getTracks().forEach((t) => t.stop());
